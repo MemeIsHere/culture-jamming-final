@@ -8,6 +8,8 @@
     content="width=device-width, initial-scale=1.0"
 >
 
+<meta name="color-scheme" content="light">
+
 <title>Perfect Student</title>
 
 <style>
@@ -18,6 +20,13 @@
 
 * {
     box-sizing: border-box;
+}
+
+html,
+body {
+    color-scheme: light;
+    background-color: #e9e5f5;
+    color: #39344d;
 }
 
 body {
@@ -39,7 +48,7 @@ body {
     width: 100%;
     max-width: 430px;
 
-    margin: auto;
+    margin: 0 auto;
 
     min-height: 100vh;
 
@@ -50,7 +59,7 @@ body {
             #fff5fa 100%
         );
 
-    padding-bottom: 90px;
+    padding-bottom: 100px;
 }
 
 
@@ -107,8 +116,7 @@ body {
 
     padding: 16px;
 
-    background:
-        rgba(255,255,255,.9);
+    background: #ffffff;
 
     border-radius: 20px;
 
@@ -192,7 +200,8 @@ body {
         18px
         14px;
 
-    background: white;
+    background: #ffffff;
+    color: #39344d;
 
     padding: 16px;
 
@@ -301,6 +310,7 @@ body {
         14px;
 
     background: #eef2ff;
+    color: #39344d;
 
     padding: 17px;
 
@@ -347,7 +357,7 @@ body {
 
     border: 2px solid transparent;
 
-    background: white;
+    background: #ffffff;
 
     border-radius: 13px;
 
@@ -575,7 +585,8 @@ body {
     width: 100%;
     max-width: 430px;
 
-    background: white;
+    background: #ffffff;
+    color: #676178;
 
     border-top:
         1px solid #eee;
@@ -591,6 +602,8 @@ body {
         15px;
 
     text-align: center;
+
+    z-index: 1000;
 }
 
 .nav-item {
@@ -609,6 +622,57 @@ body {
     color: #ea557e;
 
     font-weight: 800;
+}
+
+
+
+/* -------------------------
+   MOBILE FIXES
+-------------------------- */
+
+@media (max-width: 600px) {
+
+    html,
+    body {
+        background: #e9e5f5 !important;
+        color: #39344d !important;
+        color-scheme: light !important;
+    }
+
+    .game {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+        padding-bottom: 175px;
+        background:
+            linear-gradient(
+                #a9cbff 0%,
+                #e4ddff 32%,
+                #fff5fa 100%
+            ) !important;
+    }
+
+    .level-card,
+    .score-card,
+    .task,
+    .bonus {
+        background: #ffffff !important;
+        color: #39344d !important;
+    }
+
+    .tasks-card {
+        background: #eef2ff !important;
+        color: #39344d !important;
+    }
+
+    .bottom-nav {
+        bottom: 64px;
+        width: calc(100% - 16px);
+        max-width: 414px;
+        border-radius: 18px;
+        padding: 9px 8px 12px;
+        box-shadow: 0 4px 18px rgba(40, 35, 70, 0.14);
+    }
 }
 
 </style>
