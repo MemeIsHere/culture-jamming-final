@@ -40,7 +40,6 @@ body {
         sans-serif;
 
     background: #e9e5f5;
-
     color: #39344d;
 }
 
@@ -558,7 +557,8 @@ body {
     margin:
         14px;
 
-    background: white;
+    background: #ffffff;
+    color: #39344d;
 
     padding: 18px;
 
@@ -627,7 +627,7 @@ body {
 
 
 /* -------------------------
-   MOBILE FIXES
+   MOBILE CONSISTENCY FIXES
 -------------------------- */
 
 @media (max-width: 600px) {
@@ -643,13 +643,16 @@ body {
         width: 100%;
         max-width: 430px;
         margin: 0 auto;
-        padding-bottom: 175px;
+
         background:
             linear-gradient(
                 #a9cbff 0%,
                 #e4ddff 32%,
                 #fff5fa 100%
             ) !important;
+
+        /* extra space so fixed nav never covers the content */
+        padding-bottom: 180px;
     }
 
     .level-card,
@@ -665,13 +668,31 @@ body {
         color: #39344d !important;
     }
 
+    .task {
+        color: #383448 !important;
+    }
+
     .bottom-nav {
+        /* Lift the app nav above Netlify's floating badge */
         bottom: 64px;
+
         width: calc(100% - 16px);
         max-width: 414px;
+
+        background: #ffffff !important;
+
         border-radius: 18px;
-        padding: 9px 8px 12px;
-        box-shadow: 0 4px 18px rgba(40, 35, 70, 0.14);
+
+        padding:
+            9px
+            8px
+            12px;
+
+        box-shadow:
+            0 4px 18px
+            rgba(40,35,70,.14);
+
+        z-index: 1000;
     }
 }
 
