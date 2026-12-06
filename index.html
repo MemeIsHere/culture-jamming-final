@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfect Student</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f2ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .game {
+      max-width: 420px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+
+    .quest {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: 2px solid #ddd;
+      border-radius: 14px;
+      background: white;
+      font-size: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quest.selected {
+      background: #eee7ff;
+      border-color: #9b7bd4;
+    }
+
+    .score {
+      font-size: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="game">
+
+  <h1>🎓 Perfect Student™</h1>
+
+  <div class="card">
+    <h2>Productivity Score</h2>
+    <div class="score" id="score">50%</div>
+  </div>
+
+  <h2>Today's Quests</h2>
+
+  <button class="quest" data-points="15">
+    📚 Study 8 Hours — +15
+  </button>
+
+  <button class="quest" data-points="10">
+    📧 Answer 27 Emails — +10
+  </button>
+
+  <button class="quest" data-points="10">
+    🏫 Attend Every Class — +10
+  </button>
+
+  <button class="quest" data-points="15">
+    😴 Sleep Only 4 Hours — +15
+  </button>
+
+</div>
+
+<script>
+  let score = 50;
+
+  const scoreDisplay = document.getElementById("score");
+  const quests = document.querySelectorAll(".quest");
+
+  quests.forEach((quest) => {
+    quest.addEventListener("click", () => {
+      const points = Number(quest.dataset.points);
+
+      if (quest.classList.contains("selected")) {
+        score -= points;
+        quest.classList.remove("selected");
+        quest.textContent = quest.textContent.replace("✅ ", "");
+      } else {
+        score += points;
+        quest.classList.add("selected");
+        quest.textContent = "✅ " + quest.textContent;
+      }
+
+      if (score > 100) score = 100;
+      if (score < 0) score = 0;
+
+      scoreDisplay.textContent = score + "%";
+    });
+  });
+</script>
+
+</body>
+</html>
