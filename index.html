@@ -1,112 +1,1511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perfect Student</title>
+<meta charset="UTF-8">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f7f2ff;
-      margin: 0;
-      padding: 20px;
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Perfect Student</title>
+
+<style>
+
+/* -----------------------------
+   BASIC PAGE
+----------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #b9d7ff 0%,
+            #e9ddff 45%,
+            #ffe6ef 100%
+        );
+
+    color: #353050;
+}
+
+/* Phone-sized game area */
+
+.game {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    background:
+        linear-gradient(
+            180deg,
+            #c9dcff,
+            #f4eaff 45%,
+            #fff6fb
+        );
+
+    overflow: hidden;
+
+    padding-bottom: 100px;
+}
+
+
+/* -----------------------------
+   HERO / TOP
+----------------------------- */
+
+.hero {
+    text-align: center;
+    padding:
+        35px
+        18px
+        18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #9dc5ff,
+            #d8ddff,
+            #f4e9ff
+        );
+}
+
+.title {
+    margin: 0;
+
+    font-size: 38px;
+    font-weight: 900;
+
+    color: white;
+
+    text-shadow:
+        0 3px 0 #754b9d,
+        0 5px 12px rgba(72,44,120,.25);
+}
+
+.tagline {
+    margin-top: 4px;
+
+    color: #55477c;
+
+    font-weight: 700;
+    font-size: 13px;
+
+    letter-spacing: .5px;
+}
+
+.small-tagline {
+    font-size: 10px;
+    opacity: .7;
+}
+
+
+/* -----------------------------
+   STUDENT CHARACTER
+----------------------------- */
+
+.student-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.avatar {
+    width: 110px;
+    height: 130px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 75px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffdfea,
+            #ddd8ff
+        );
+}
+
+
+/* -----------------------------
+   LEVEL CARD
+----------------------------- */
+
+.level-card {
+    flex: 1;
+
+    background:
+        rgba(255,255,255,.85);
+
+    border-radius: 20px;
+
+    padding: 14px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(83,63,120,.12);
+}
+
+.level-name {
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.xp-text {
+    font-size: 12px;
+
+    margin-top: 6px;
+
+    color: #706987;
+}
+
+
+/* -----------------------------
+   PROGRESS BAR
+----------------------------- */
+
+.progress-background {
+    width: 100%;
+    height: 14px;
+
+    background: #dedbea;
+
+    border-radius: 20px;
+
+    margin-top: 9px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7eb8ff,
+            #8776e8
+        );
+
+    border-radius: 20px;
+
+    transition:
+        width .35s ease;
+}
+
+
+/* -----------------------------
+   SCORE
+----------------------------- */
+
+.score-card {
+    margin:
+        16px
+        18px;
+
+    background:
+        rgba(255,255,255,.92);
+
+    border-radius: 22px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(83,63,120,.10);
+}
+
+.score-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+.score-title {
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+.score-number {
+    font-size: 25px;
+
+    font-weight: 900;
+
+    color: #54ae7d;
+}
+
+.score-fill {
+    height: 100%;
+
+    width: 50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #62c991,
+            #54b67c
+        );
+
+    border-radius: 20px;
+
+    transition:
+        width .35s ease;
+}
+
+.score-message {
+    text-align: center;
+
+    margin-top: 9px;
+
+    color: #777083;
+
+    font-size: 13px;
+}
+
+
+/* -----------------------------
+   GAME MENU
+----------------------------- */
+
+.menu {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 8px;
+
+    padding:
+        0
+        18px
+        16px;
+
+    text-align: center;
+}
+
+.menu-item {
+    font-size: 11px;
+
+    color: #4c4566;
+}
+
+.menu-icon {
+    margin: auto;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50%;
+
+    background: #565274;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 23px;
+
+    margin-bottom: 5px;
+
+    box-shadow:
+        0 4px 10px
+        rgba(56,48,90,.22);
+}
+
+
+/* -----------------------------
+   QUEST SECTION
+----------------------------- */
+
+.quests {
+    margin:
+        0
+        14px;
+
+    padding:
+        18px;
+
+    background:
+        rgba(235,241,255,.9);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 5px 18px
+        rgba(67,71,125,.10);
+}
+
+.quest-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.quest-heading h2 {
+    margin: 0;
+
+    color: #585087;
+}
+
+.completed-count {
+    font-size: 14px;
+
+    color: #575272;
+}
+
+
+/* -----------------------------
+   QUEST BUTTON
+----------------------------- */
+
+.quest {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        42px
+        1fr
+        auto
+        35px;
+
+    align-items: center;
+
+    gap: 8px;
+
+    border: none;
+
+    background:
+        rgba(255,255,255,.9);
+
+    border-radius: 14px;
+
+    padding:
+        11px
+        10px;
+
+    margin-bottom: 9px;
+
+    cursor: pointer;
+
+    color: #373348;
+
+    text-align: left;
+
+    box-shadow:
+        0 2px 8px
+        rgba(72,66,110,.06);
+
+    transition:
+        transform .15s ease,
+        background .2s ease;
+}
+
+.quest:active {
+    transform: scale(.98);
+}
+
+.quest.selected {
+    background: #eef8f1;
+}
+
+
+/* quest icon */
+
+.quest-icon {
+    font-size: 27px;
+
+    text-align: center;
+}
+
+
+/* text */
+
+.quest-name {
+    font-weight: 700;
+
+    font-size: 15px;
+}
+
+
+/* mini progress */
+
+.mini-bar {
+    height: 7px;
+
+    width: 100%;
+
+    background: #e1deec;
+
+    border-radius: 10px;
+
+    margin-top: 6px;
+
+    overflow: hidden;
+}
+
+.mini-fill {
+    height: 100%;
+
+    width: 25%;
+
+    border-radius: 10px;
+
+    background: #77aef5;
+
+    transition:
+        width .3s ease;
+}
+
+.quest.selected
+.mini-fill {
+    width: 100%;
+}
+
+
+/* Coins */
+
+.reward {
+    font-size: 14px;
+
+    font-weight: 800;
+
+    color: #bf8500;
+
+    white-space: nowrap;
+}
+
+
+/* Checkbox */
+
+.check {
+    width: 27px;
+    height: 27px;
+
+    border: 2px solid #9d98b0;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+
+    color: white;
+}
+
+.quest.selected
+.check {
+    border-color: #58b983;
+
+    background: #58b983;
+}
+
+
+/* -----------------------------
+   WARNING CARD
+----------------------------- */
+
+.warning {
+    margin:
+        16px
+        14px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd9df,
+            #ffcbd7
+        );
+
+    border-radius: 24px;
+
+    color: #8b354d;
+
+    box-shadow:
+        0 5px 16px
+        rgba(125,55,78,.10);
+}
+
+.warning-icon {
+    font-size: 35px;
+}
+
+.warning h2 {
+    margin:
+        5px
+        0
+        7px;
+
+    font-size: 25px;
+
+    color: #8c3148;
+}
+
+.warning p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* -----------------------------
+   IMPROVE BUTTON
+----------------------------- */
+
+.improve-button {
+    width:
+        calc(100% - 28px);
+
+    margin:
+        0
+        14px;
+
+    padding: 17px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ef638b,
+            #ec4f79
+        );
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px
+        rgba(189,54,91,.25);
+
+    transition:
+        transform .15s ease;
+}
+
+.improve-button:active {
+    transform: scale(.97);
+}
+
+
+/* -----------------------------
+   EXTRA CHALLENGE
+----------------------------- */
+
+.extra-challenge {
+    display: none;
+
+    margin:
+        16px
+        14px;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 6px 20px
+        rgba(70,58,100,.1);
+}
+
+
+/* -----------------------------
+   BOTTOM NAV
+----------------------------- */
+
+.bottom-nav {
+    position: fixed;
+
+    bottom: 0;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 100%;
+    max-width: 430px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    padding:
+        10px
+        10px
+        18px;
+
+    background:
+        rgba(255,255,255,.95);
+
+    border-top:
+        1px solid #eee8f3;
+
+    text-align: center;
+
+    font-size: 11px;
+}
+
+.nav-item {
+    color: #635d79;
+}
+
+.nav-icon {
+    font-size: 21px;
+
+    margin-bottom: 2px;
+}
+
+.active-nav {
+    color: #e8527f;
+
+    font-weight: 800;
+}
+
+
+/* -----------------------------
+   RESPONSIVE
+----------------------------- */
+
+@media
+(max-width: 350px) {
+
+    .title {
+        font-size: 31px;
     }
 
-    .game {
-      max-width: 420px;
-      margin: auto;
+    .quest-name {
+        font-size: 13px;
     }
 
-    .card {
-      background: white;
-      padding: 18px;
-      border-radius: 18px;
-      margin-bottom: 14px;
+    .reward {
+        font-size: 12px;
     }
+}
 
-    .quest {
-      width: 100%;
-      padding: 15px;
-      margin-bottom: 10px;
-      border: 2px solid #ddd;
-      border-radius: 14px;
-      background: white;
-      font-size: 16px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .quest.selected {
-      background: #eee7ff;
-      border-color: #9b7bd4;
-    }
-
-    .score {
-      font-size: 40px;
-      font-weight: bold;
-    }
-  </style>
+</style>
 </head>
+
 
 <body>
 
+
 <div class="game">
 
-  <h1>🎓 Perfect Student™</h1>
 
-  <div class="card">
-    <h2>Productivity Score</h2>
-    <div class="score" id="score">50%</div>
-  </div>
+<!-- TOP -->
 
-  <h2>Today's Quests</h2>
+<section class="hero">
 
-  <button class="quest" data-points="15">
-    📚 Study 8 Hours — +15
-  </button>
+    <h1 class="title">
+        🎓 Perfect Student™
+    </h1>
 
-  <button class="quest" data-points="10">
-    📧 Answer 27 Emails — +10
-  </button>
+    <div class="tagline">
+        HIGHER GRADES.
+        HAPPIER SOCIETY.
+    </div>
 
-  <button class="quest" data-points="10">
-    🏫 Attend Every Class — +10
-  </button>
+    <div class="small-tagline">
+        (AT LEAST THAT'S WHAT THEY SAY)
+    </div>
 
-  <button class="quest" data-points="15">
-    😴 Sleep Only 4 Hours — +15
-  </button>
+
+    <div class="student-area">
+
+        <!--
+        Replace this emoji later
+        with your character image if you want.
+        -->
+
+        <div class="avatar">
+            👩🏻‍🎓
+        </div>
+
+
+        <div class="level-card">
+
+            <div class="level-name">
+                ⭐ Level 1:
+                Average Student
+            </div>
+
+            <div
+                class="progress-background"
+            >
+
+                <div
+                    class="progress-fill"
+                    id="xpBar"
+                >
+                </div>
+
+            </div>
+
+            <div
+                class="xp-text"
+                id="xpText"
+            >
+                0 / 100 XP
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- SCORE -->
+
+<section class="score-card">
+
+    <div class="score-row">
+
+        <div class="score-title">
+            Productivity Score
+        </div>
+
+        <div
+            class="score-number"
+            id="scoreNumber"
+        >
+            50%
+        </div>
+
+    </div>
+
+
+    <div
+        class="progress-background"
+    >
+
+        <div
+            class="score-fill"
+            id="scoreBar"
+        >
+        </div>
+
+    </div>
+
+
+    <div
+        class="score-message"
+        id="scoreMessage"
+    >
+        Still room for improvement!
+    </div>
+
+</section>
+
+
+
+<!-- MENU -->
+
+<section class="menu">
+
+    <div class="menu-item">
+        <div class="menu-icon">
+            🏆
+        </div>
+        Achievements
+    </div>
+
+
+    <div class="menu-item">
+        <div class="menu-icon">
+            👑
+        </div>
+        Leaderboard
+    </div>
+
+
+    <div class="menu-item">
+        <div class="menu-icon">
+            👥
+        </div>
+        Compare
+    </div>
+
+
+    <div class="menu-item">
+        <div class="menu-icon">
+            🎁
+        </div>
+        Rewards
+    </div>
+
+</section>
+
+
+
+<!-- QUESTS -->
+
+<section class="quests">
+
+    <div class="quest-heading">
+
+        <h2>
+            Today's Tasks
+        </h2>
+
+        <div
+            class="completed-count"
+            id="completedCount"
+        >
+            0/4 completed
+        </div>
+
+    </div>
+
+
+
+    <!-- QUEST 1 -->
+
+    <button
+        type="button"
+        class="quest"
+        data-points="15"
+    >
+
+        <div class="quest-icon">
+            📚
+        </div>
+
+        <div>
+
+            <div class="quest-name">
+                Study 8 hrs
+            </div>
+
+            <div class="mini-bar">
+
+                <div
+                    class="mini-fill"
+                    style="
+                    background:#70aaf7;
+                    "
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="reward">
+            🪙 +15
+        </div>
+
+        <div class="check">
+        </div>
+
+    </button>
+
+
+
+    <!-- QUEST 2 -->
+
+    <button
+        type="button"
+        class="quest"
+        data-points="10"
+    >
+
+        <div class="quest-icon">
+            ✉️
+        </div>
+
+        <div>
+
+            <div class="quest-name">
+                Answer 27 emails
+            </div>
+
+            <div class="mini-bar">
+
+                <div
+                    class="mini-fill"
+                    style="
+                    background:#e881ad;
+                    "
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="reward">
+            🪙 +10
+        </div>
+
+        <div class="check">
+        </div>
+
+    </button>
+
+
+
+    <!-- QUEST 3 -->
+
+    <button
+        type="button"
+        class="quest"
+        data-points="10"
+    >
+
+        <div class="quest-icon">
+            🏫
+        </div>
+
+        <div>
+
+            <div class="quest-name">
+                Attend every class
+            </div>
+
+            <div class="mini-bar">
+
+                <div
+                    class="mini-fill"
+                    style="
+                    background:#6dc693;
+                    "
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="reward">
+            🪙 +10
+        </div>
+
+        <div class="check">
+        </div>
+
+    </button>
+
+
+
+    <!-- QUEST 4 -->
+
+    <button
+        type="button"
+        class="quest"
+        data-points="15"
+    >
+
+        <div class="quest-icon">
+            🛏️
+        </div>
+
+        <div>
+
+            <div class="quest-name">
+                Sleep only 4 hrs
+            </div>
+
+            <div class="mini-bar">
+
+                <div
+                    class="mini-fill"
+                    style="
+                    background:#9c8be8;
+                    "
+                >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="reward">
+            🪙 +15
+        </div>
+
+        <div class="check">
+        </div>
+
+    </button>
+
+
+</section>
+
+
+
+<!-- WARNING -->
+
+<section class="warning">
+
+    <div class="warning-icon">
+        ⚠️
+    </div>
+
+    <h2
+        id="warningTitle"
+    >
+        You are still not
+        working hard enough!
+    </h2>
+
+    <p
+        id="warningText"
+    >
+        Mediocre effort leads
+        to a mediocre future.
+        Do better.
+    </p>
+
+</section>
+
+
+
+<!-- IMPROVE BUTTON -->
+
+<button
+    type="button"
+    class="improve-button"
+    id="improveButton"
+>
+
+    Improve My Score →
+
+</button>
+
+
+
+<!-- EXTRA QUEST -->
+
+<section
+    class="extra-challenge"
+    id="extraChallenge"
+>
+
+    <h2>
+        🔥 New Quest Unlocked!
+    </h2>
+
+    <p>
+        Skip your lunch break
+        and study another
+        3 hours.
+    </p>
+
+    <strong>
+        Reward:
+        +20 Productivity Points
+    </strong>
+
+</section>
+
 
 </div>
 
+
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+
+    <div
+        class="
+        nav-item
+        active-nav
+        "
+    >
+        <div class="nav-icon">
+            🏠
+        </div>
+
+        Home
+    </div>
+
+
+    <div class="nav-item">
+
+        <div class="nav-icon">
+            📋
+        </div>
+
+        Quests
+    </div>
+
+
+    <div class="nav-item">
+
+        <div class="nav-icon">
+            🛒
+        </div>
+
+        Shop
+    </div>
+
+
+    <div class="nav-item">
+
+        <div class="nav-icon">
+            👥
+        </div>
+
+        Friends
+    </div>
+
+
+    <div class="nav-item">
+
+        <div class="nav-icon">
+            •••
+        </div>
+
+        More
+    </div>
+
+</nav>
+
+
+
 <script>
-  let score = 50;
 
-  const scoreDisplay = document.getElementById("score");
-  const quests = document.querySelectorAll(".quest");
+/* ---------------------------
+   STARTING VALUES
+--------------------------- */
 
-  quests.forEach((quest) => {
-    quest.addEventListener("click", () => {
-      const points = Number(quest.dataset.points);
+let score = 50;
 
-      if (quest.classList.contains("selected")) {
-        score -= points;
-        quest.classList.remove("selected");
-        quest.textContent = quest.textContent.replace("✅ ", "");
-      } else {
-        score += points;
-        quest.classList.add("selected");
-        quest.textContent = "✅ " + quest.textContent;
-      }
+let completed = 0;
 
-      if (score > 100) score = 100;
-      if (score < 0) score = 0;
+let bonusUsed = false;
 
-      scoreDisplay.textContent = score + "%";
-    });
-  });
+
+/* ---------------------------
+   GET ELEMENTS
+--------------------------- */
+
+const quests =
+    document.querySelectorAll(
+        ".quest"
+    );
+
+const scoreNumber =
+    document.getElementById(
+        "scoreNumber"
+    );
+
+const scoreBar =
+    document.getElementById(
+        "scoreBar"
+    );
+
+const scoreMessage =
+    document.getElementById(
+        "scoreMessage"
+    );
+
+const completedCount =
+    document.getElementById(
+        "completedCount"
+    );
+
+const xpBar =
+    document.getElementById(
+        "xpBar"
+    );
+
+const xpText =
+    document.getElementById(
+        "xpText"
+    );
+
+const warningTitle =
+    document.getElementById(
+        "warningTitle"
+    );
+
+const warningText =
+    document.getElementById(
+        "warningText"
+    );
+
+const improveButton =
+    document.getElementById(
+        "improveButton"
+    );
+
+const extraChallenge =
+    document.getElementById(
+        "extraChallenge"
+    );
+
+
+/* ---------------------------
+   UPDATE GAME
+--------------------------- */
+
+function updateGame() {
+
+    /* keep score between 0–100 */
+
+    score =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                score
+            )
+        );
+
+
+    /* SCORE */
+
+    scoreNumber.textContent =
+        score + "%";
+
+    scoreBar.style.width =
+        score + "%";
+
+
+    /* XP */
+
+    const xp =
+        Math.min(
+            100,
+            completed * 25
+        );
+
+    xpBar.style.width =
+        xp + "%";
+
+    xpText.textContent =
+        xp + " / 100 XP";
+
+
+    /* COMPLETED TASKS */
+
+    completedCount.textContent =
+        completed +
+        "/4 completed";
+
+
+    /* DIFFERENT MESSAGES */
+
+    if (score < 70) {
+
+        scoreMessage.textContent =
+            "Still room for improvement!";
+
+        warningTitle.textContent =
+            "You are still not working hard enough!";
+
+        warningText.textContent =
+            "Mediocre effort leads to a mediocre future. Do better.";
+
+    }
+
+    else if (score < 90) {
+
+        scoreMessage.textContent =
+            "Good... but not perfect.";
+
+        warningTitle.textContent =
+            "Good effort, but you can do more.";
+
+        warningText.textContent =
+            "A perfect student never settles for good enough.";
+
+    }
+
+    else if (score < 100) {
+
+        scoreMessage.textContent =
+            "Almost perfect!";
+
+        warningTitle.textContent =
+            "You're close to perfection.";
+
+        warningText.textContent =
+            "Push yourself just a little harder.";
+
+    }
+
+    else {
+
+        scoreMessage.textContent =
+            "Perfect Student Achieved!";
+
+        warningTitle.textContent =
+            "⭐ PERFECT STUDENT ⭐";
+
+        warningText.textContent =
+            "You studied constantly, answered every email and sacrificed your sleep. Was perfection worth it?";
+
+    }
+
+}
+
+
+/* ---------------------------
+   QUEST BUTTONS
+--------------------------- */
+
+quests.forEach(
+    function(quest) {
+
+        quest.addEventListener(
+            "click",
+            function() {
+
+                const points =
+                    Number(
+                        quest.dataset.points
+                    );
+
+
+                const check =
+                    quest.querySelector(
+                        ".check"
+                    );
+
+
+                if (
+                    quest.classList
+                    .contains(
+                        "selected"
+                    )
+                ) {
+
+                    /* UNSELECT */
+
+                    quest.classList.remove(
+                        "selected"
+                    );
+
+                    check.textContent =
+                        "";
+
+                    score -= points;
+
+                    completed--;
+
+                }
+
+                else {
+
+                    /* SELECT */
+
+                    quest.classList.add(
+                        "selected"
+                    );
+
+                    check.textContent =
+                        "✓";
+
+                    score += points;
+
+                    completed++;
+
+                }
+
+
+                updateGame();
+
+            }
+        );
+
+    }
+);
+
+
+/* ---------------------------
+   IMPROVE SCORE BUTTON
+--------------------------- */
+
+improveButton.addEventListener(
+    "click",
+    function() {
+
+        extraChallenge.style.display =
+            "block";
+
+
+        if (!bonusUsed) {
+
+            score += 20;
+
+            bonusUsed = true;
+
+            updateGame();
+
+        }
+
+
+        extraChallenge.scrollIntoView({
+            behavior:
+                "smooth",
+
+            block:
+                "center"
+        });
+
+    }
+);
+
+
+/* Initialize */
+
+updateGame();
+
 </script>
+
 
 </body>
 </html>
