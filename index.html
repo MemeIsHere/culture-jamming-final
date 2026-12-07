@@ -14,9 +14,7 @@
 
 <style>
 
-/* -------------------------
-   GENERAL
--------------------------- */
+
 
 * {
     box-sizing: border-box;
@@ -62,9 +60,7 @@ body {
 }
 
 
-/* -------------------------
-   HEADER
--------------------------- */
+
 
 .header {
     text-align: center;
@@ -103,9 +99,7 @@ body {
     font-weight: 600;
 }
 
-/* -------------------------
-   LEVEL
--------------------------- */
+
 
 .level-card {
     margin:
@@ -189,9 +183,7 @@ body {
 }
 
 
-/* -------------------------
-   SCORE
--------------------------- */
+
 
 .score-card {
     margin:
@@ -250,9 +242,7 @@ body {
 }
 
 
-/* -------------------------
-   MENU ICONS
--------------------------- */
+
 
 .menu {
     display: grid;
@@ -299,9 +289,7 @@ body {
 }
 
 
-/* -------------------------
-   TASK CARD
--------------------------- */
+
 
 .tasks-card {
     margin:
@@ -347,9 +335,7 @@ body {
 }
 
 
-/* -------------------------
-   TASK BUTTON
--------------------------- */
+ 
 
 .task {
     width: 100%;
@@ -471,10 +457,6 @@ body {
 }
 
 
-/* -------------------------
-   WARNING
--------------------------- */
-
 .warning {
     margin:
         15px
@@ -511,9 +493,7 @@ body {
 }
 
 
-/* -------------------------
-   BUTTON
--------------------------- */
+
 
 .improve {
     display: block;
@@ -547,9 +527,7 @@ body {
 }
 
 
-/* -------------------------
-   BONUS MESSAGE
--------------------------- */
+
 
 .bonus {
     display: none;
@@ -568,9 +546,6 @@ body {
 }
 
 
-/* -------------------------
-   BOTTOM NAV
--------------------------- */
 
 .bottom-nav {
     position: fixed;
@@ -626,9 +601,7 @@ body {
 
 
 
-/* -------------------------
-   MOBILE CONSISTENCY FIXES
--------------------------- */
+
 
 @media (max-width: 600px) {
 
@@ -651,8 +624,7 @@ body {
                 #fff5fa 100%
             ) !important;
 
-        /* extra space so fixed nav never covers the content */
-        padding-bottom: 180px;
+         padding-bottom: 180px;
     }
 
     .level-card,
@@ -673,8 +645,7 @@ body {
     }
 
     .bottom-nav {
-        /* Lift the app nav above Netlify's floating badge */
-        bottom: 64px;
+v        bottom: 64px;
 
         width: calc(100% - 16px);
         max-width: 414px;
@@ -810,7 +781,6 @@ body {
 
 
 
-<!-- MENU -->
 
 <div class="menu">
 
@@ -1064,8 +1034,7 @@ body {
 
 
 
-<!-- WARNING -->
-
+ 
 <div class="warning">
 
     <div class="warning-icon">
@@ -1100,8 +1069,7 @@ body {
 
 
 
-<!-- BONUS -->
-
+ 
 <div
     class="bonus"
     id="bonus"
@@ -1195,10 +1163,7 @@ body {
 
 <script>
 
-/* -------------------------
-   ELEMENTS
--------------------------- */
-
+ 
 const tasks =
     document.querySelectorAll(
         ".task"
